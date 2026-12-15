@@ -1,0 +1,416 @@
+{
+ "providers": [
+  {
+   "name": "gemini",
+   "label": "Google Gemini",
+   "logo": "google",
+   "tier": "free",
+   "type": "gemini",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta",
+   "key_env": "GEMINI_API_KEY",
+   "note": "مجاني مستمر لنماذج Flash وFlash-Lite؛ في الخطة المجانية يُستخدم محتواك لتحسين منتجات Google.",
+   "max_concurrency": 3,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "display": "Gemini 3.5 Flash-Lite",
+     "price": {
+      "in": 0.3,
+      "out": 2.5
+     }
+    },
+    {
+     "model": "gemini-3.6-flash",
+     "display": "Gemini 3.6 Flash",
+     "price": {
+      "in": 0.75,
+      "out": 3.75
+     }
+    },
+    {
+     "model": "gemini-3.8-flash",
+     "display": "Gemini 3.8 Flash",
+     "price": {
+      "in": 0.75,
+      "out": 3.75
+     }
+    },
+    {
+     "model": "gemini-3.1-flash-lite",
+     "display": "Gemini 3.1 Flash-Lite"
+    },
+    {
+     "model": "gemini-3-flash-preview",
+     "display": "Gemini 3 Flash Preview"
+    },
+    {
+     "model": "gemini-flash-lite-latest",
+     "display": "Gemini Flash-Lite (latest)"
+    }
+   ]
+  },
+  {
+   "name": "groq",
+   "label": "Groq",
+   "logo": "groq",
+   "tier": "free",
+   "type": "groq",
+   "base_url": "https://api.groq.com/openai/v1",
+   "key_env": "GROQ_API_KEY",
+   "note": "مجاني بحدود يومية لكل نموذج (مثال gpt-oss-120b: 30 طلب/دقيقة و1000 طلب/يوم).",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "display": "GPT-OSS 120B"
+    },
+    {
+     "model": "openai/gpt-oss-20b",
+     "display": "GPT-OSS 20B"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "display": "Qwen 3.8 27B"
+    }
+   ],
+   "tpm": 8000,
+   "rpm": 30
+  },
+  {
+   "name": "openrouter",
+   "label": "OpenRouter",
+   "logo": "openrouter",
+   "tier": "free",
+   "type": "openrouter",
+   "base_url": "https://openrouter.ai/api/v1",
+   "key_env": "OPENROUTER_API_KEY",
+   "note": "نماذج :free بحد 20 طلب/دقيقة و50 طلب/يوم (1000 بعد شراء 10$). المحاولات الفاشلة تُحتسب.",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 120,
+   "retries": 2,
+   "extra_headers": {
+    "X-Title": "AI Collaboration Platform"
+   },
+   "models": [
+    {
+     "model": "openrouter/free",
+     "display": "OpenRouter Free (عشوائي)",
+     "price": {
+      "in": 0,
+      "out": 0
+     }
+    },
+    {
+     "model": "qwen/qwen3.8-27b:free",
+     "display": "Qwen 3.8 27B (free)",
+     "price": {
+      "in": 0,
+      "out": 0
+     }
+    },
+    {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "display": "Nemotron 3 Ultra (free)",
+     "price": {
+      "in": 0,
+      "out": 0
+     }
+    },
+    {
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "display": "Nemotron 3.5 Lightning (free)",
+     "price": {
+      "in": 0,
+      "out": 0
+     }
+    },
+    {
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "display": "ERNIE 5.5 Flash (free)",
+     "price": {
+      "in": 0,
+      "out": 0
+     }
+    }
+   ],
+   "rpm": 18
+  },
+  {
+   "name": "nvidia",
+   "label": "NVIDIA NIM",
+   "logo": "nvidia",
+   "tier": "free",
+   "type": "openai",
+   "base_url": "https://integrate.api.nvidia.com/v1",
+   "key_env": "NVIDIA_API_KEY",
+   "note": "مجاني للنماذج الأولية بحد حتى 40 طلب/دقيقة. أضف المفتاح ثم «اكتشاف النماذج».",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": [],
+   "rpm": 35
+  },
+  {
+   "name": "github",
+   "label": "GitHub Models",
+   "logo": "github",
+   "tier": "free",
+   "type": "openai",
+   "base_url": "https://models.github.ai/inference",
+   "key_env": "GITHUB_TOKEN",
+   "note": "للتجربة فقط: حدود صغيرة لكل طلب وعدد طلبات يومي قليل (مصدر طرف ثالث). المفتاح هو توكن GitHub.",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": [],
+   "rpm": 12
+  },
+  {
+   "name": "alibaba",
+   "label": "Alibaba Qwen",
+   "logo": "alibaba-cloud",
+   "tier": "trial",
+   "type": "openai",
+   "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+   "key_env": "DASHSCOPE_API_KEY",
+   "note": "رصيد تجريبي 90 يومًا لمنطقة سنغافورة فقط، ثم دفع حسب الاستخدام.",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "cerebras",
+   "label": "Cerebras",
+   "logo": "cerebras",
+   "tier": "trial",
+   "type": "openai",
+   "base_url": "https://api.cerebras.ai/v1",
+   "key_env": "CEREBRAS_API_KEY",
+   "note": "تجربة: رصيد 5$ لمدة 30 يومًا مع وسيلة دفع موثقة.",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "huggingface",
+   "label": "Hugging Face",
+   "logo": "hugging-face",
+   "tier": "trial",
+   "type": "openai",
+   "base_url": "https://router.huggingface.co/v1",
+   "key_env": "HF_TOKEN",
+   "note": "رصيد شهري صغير جدًا للمستخدم المجاني (نحو 0.10$).",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "mistral",
+   "label": "Mistral",
+   "logo": "mistral",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.mistral.ai/v1",
+   "key_env": "MISTRAL_API_KEY",
+   "note": "مفتاح API يتطلب فوترة.",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "deepseek",
+   "label": "DeepSeek",
+   "logo": "deepseek",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.deepseek.com",
+   "key_env": "DEEPSEEK_API_KEY",
+   "note": "دفع حسب الاستخدام؛ لا حد يومي للطلبات (الحد هو التزامن).",
+   "max_concurrency": 4,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": [
+    {
+     "model": "deepseek-flash",
+     "display": "DeepSeek Flash",
+     "price": {
+      "in": 0.15,
+      "out": 0.6
+     }
+    },
+    {
+     "model": "deepseek-v4-pro",
+     "display": "DeepSeek V4 Pro",
+     "price": {
+      "in": 0.66,
+      "out": 1.98
+     }
+    }
+   ]
+  },
+  {
+   "name": "moonshot",
+   "label": "Moonshot (Kimi)",
+   "logo": "moonshot-ai",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.moonshot.ai/v1",
+   "key_env": "MOONSHOT_API_KEY",
+   "note": "لا مستوى مجاني دائم؛ شحن 1$ كحد أدنى.",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "xai",
+   "label": "xAI (Grok)",
+   "logo": "xai",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.x.ai/v1",
+   "key_env": "XAI_API_KEY",
+   "note": "لم يُوجد مستوى مجاني في الصفحة الرسمية.",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": [
+    {
+     "model": "grok-4.7",
+     "display": "Grok 4.7",
+     "price": {
+      "in": 2.0,
+      "out": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "openai",
+   "label": "OpenAI",
+   "logo": "openai",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.openai.com/v1",
+   "key_env": "OPENAI_API_KEY",
+   "note": "رصيد مسبق الدفع (لا مستوى API مجاني).",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": [
+    {
+     "model": "gpt-5-nano",
+     "display": "GPT-5 nano",
+     "price": {
+      "in": 0.05,
+      "out": 0.4
+     }
+    },
+    {
+     "model": "gpt-5.4-nano",
+     "display": "GPT-5.4 nano",
+     "price": {
+      "in": 0.2,
+      "out": 1.25
+     }
+    }
+   ]
+  },
+  {
+   "name": "together",
+   "label": "Together AI",
+   "logo": "together-ai",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.together.xyz/v1",
+   "key_env": "TOGETHER_API_KEY",
+   "note": "لم يُتحقق من شروط الاستخدام المجاني (انظر ملف المقارنة).",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "fireworks",
+   "label": "Fireworks AI",
+   "logo": "fireworks-ai",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.fireworks.ai/inference/v1",
+   "key_env": "FIREWORKS_API_KEY",
+   "note": "لم يُتحقق من شروط الاستخدام المجاني (انظر ملف المقارنة).",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "perplexity",
+   "label": "Perplexity",
+   "logo": "perplexity",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.perplexity.ai",
+   "key_env": "PERPLEXITY_API_KEY",
+   "note": "لم يُتحقق من شروط الاستخدام المجاني (انظر ملف المقارنة).",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "cohere",
+   "label": "Cohere",
+   "logo": "cohere",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.cohere.ai/compatibility/v1",
+   "key_env": "COHERE_API_KEY",
+   "note": "لم يُتحقق من شروط الاستخدام المجاني (انظر ملف المقارنة).",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  },
+  {
+   "name": "sambanova",
+   "label": "SambaNova",
+   "logo": "sambanova",
+   "tier": "paid",
+   "type": "openai",
+   "base_url": "https://api.sambanova.ai/v1",
+   "key_env": "SAMBANOVA_API_KEY",
+   "note": "لم يُتحقق من شروط الاستخدام المجاني (انظر ملف المقارنة).",
+   "max_concurrency": 2,
+   "min_interval_ms": 0,
+   "timeout_s": 90,
+   "retries": 2,
+   "models": []
+  }
+ ]
+}

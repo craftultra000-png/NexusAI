@@ -1,0 +1,18 @@
+.messages { display: flex; flex-direction: column; gap: 14px; max-width: 900px; margin: 0 auto; padding-bottom: 6px; }
+.msg.user { display: flex; justify-content: flex-start; }
+.bubble { max-width: 88%; padding: 11px 16px; border-radius: 20px 20px 6px 20px; background: linear-gradient(135deg, #1f5bff, #2b7bff); color: #fff; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 8px 22px rgba(31, 91, 255, .3); }
+.msg.assistant { background: var(--glass); border: 1px solid var(--line); border-radius: 20px 20px 20px 6px; padding: 10px 16px 12px; backdrop-filter: blur(10px); }
+.msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.author { color: var(--accent-2); font-weight: 700; font-size: 14px; }
+.md { overflow-wrap: anywhere; } .md > :first-child { margin-top: 0; } .md > :last-child { margin-bottom: 0; }
+.md p { margin: .55em 0; } .md h2, .md h3, .md h4, .md h5 { margin: 1em 0 .4em; color: #f2f6ff; } .md h2 { font-size: 1.25em; } .md h3 { font-size: 1.12em; } .md h4, .md h5 { font-size: 1.02em; }
+.md ul, .md ol { margin: .5em 0; padding-inline-start: 1.4em; } .md li { margin: .2em 0; }
+.md code { background: rgba(255, 255, 255, .09); border-radius: 6px; padding: 1px 6px; font-size: .88em; direction: ltr; unicode-bidi: embed; }
+.md pre.code { background: #020718; border: 1px solid var(--line); border-radius: 12px; padding: 12px; overflow-x: auto; margin: .7em 0; text-align: left; } .md pre.code code { background: none; padding: 0; }
+.md blockquote { margin: .6em 0; padding: 4px 12px; border-inline-start: 3px solid var(--accent); color: #c7d6f7; background: rgba(47, 123, 255, .08); border-radius: 8px; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 1em 0; }
+.table-wrap { overflow-x: auto; margin: .6em 0; } table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: start; } th { background: rgba(47, 123, 255, .14); }
+.cite { color: var(--accent-2); font-size: .82em; text-decoration: none; padding: 0 2px; }
+
+th, td { overflow-wrap: normal; word-break: normal; } th { white-space: nowrap; }

@@ -1,0 +1,15 @@
+build/
+build-cmake/
+data/
+logs/
+__pycache__/
+config/app.json
+config/providers.json
+config/policies/tools-policy.json
+config/policies/research-policy.json
+*.o
+*.log
+*.pid
+.DS_Store
+Thumbs.db
+.runtime/

@@ -1,0 +1,46 @@
+{
+  "adapters": [
+    {
+      "name": "rustxng",
+      "type": "rustxng",
+      "url": "http://127.0.0.1:29483",
+      "enabled": false
+    },
+    {
+      "name": "searxng",
+      "type": "searxng",
+      "url": "http://127.0.0.1:8888",
+      "enabled": false
+    },
+    {
+      "name": "brave",
+      "type": "brave",
+      "key_env": "BRAVE_API_KEY",
+      "enabled": true
+    },
+    {
+      "name": "ddg",
+      "type": "ddg_html",
+      "enabled": true
+    }
+  ],
+  "max_results": 6,
+  "max_queries": 3,
+  "fetch_pages": 2,
+  "page_chars": 1500,
+  "require_citations": true,
+  "extra_recency_keywords": [],
+  "blocked_domains": [
+    "scribd.com",
+    "wordwall.net",
+    "pinterest.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "slideshare.net",
+    "coursehero.com",
+    "studocu.com",
+    "chegg.com",
+    "quizlet.com"
+  ]
+}

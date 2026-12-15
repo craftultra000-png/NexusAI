@@ -1,0 +1,11 @@
+@media (min-width: 900px) {
+  .topbar { padding-inline: max(16px, calc((100vw - 900px) / 2)); }
+  .chat { padding-inline: max(16px, calc((100vw - 900px) / 2)); }
+  .bubble { max-width: 70%; }
+  .dialog { padding: 26px; }
+}
+@media (max-width: 380px) {
+  .title-pill { padding: 8px 16px; font-size: 19px; }
+  .composer-input { font-size: 16px; }
+}
+@media (max-height: 520px) { .hero-art { width: 120px; } }

@@ -1,0 +1,11 @@
+:root {
+  --bg0: #01030d; --bg1: #030a22; --bg2: #06143f;
+  --accent: #2f7bff; --accent-2: #63a4ff; --accent-deep: #1f5bff;
+  --text: #e8efff; --muted: #8ea2cc; --line: rgba(80, 130, 255, .26); --line-strong: rgba(90, 145, 255, .5);
+  --glass: rgba(10, 24, 66, .58); --glass-2: rgba(14, 32, 86, .74); --panel: rgba(5, 13, 40, .97);
+  --ok: #37d39b; --warn: #ffb84d; --bad: #ff5d73;
+  --r: 22px; --r-sm: 14px;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+  --font: "Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+}

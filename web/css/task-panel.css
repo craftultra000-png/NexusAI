@@ -1,0 +1,35 @@
+.task-card { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 12px 14px; backdrop-filter: blur(10px); }
+.task-card.st-running, .task-card.st-queued { border-color: var(--line-strong); box-shadow: 0 0 24px rgba(47, 123, 255, .16); }
+.task-card.st-waiting_for_user, .task-card.st-waiting_for_approval { border-color: var(--warn); }
+.task-card.st-failed { border-color: rgba(255, 93, 115, .6); } .task-card.st-completed { border-color: rgba(55, 211, 155, .35); }
+.tc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tc-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .tc-title small { color: var(--muted); }
+.pill.st-running, .pill.st-queued { background: rgba(47, 123, 255, .22); color: #cfe0ff; } .pill.st-completed { background: rgba(55, 211, 155, .16); color: var(--ok); }
+.pill.st-failed, .pill.st-cancelled { background: rgba(255, 93, 115, .16); color: var(--bad); } .pill.st-waiting_for_user, .pill.st-waiting_for_approval, .pill.st-interrupted { background: rgba(255, 184, 77, .16); color: var(--warn); }
+.tc-actions { display: flex; gap: 8px; }
+.stepper { display: flex; gap: 4px; list-style: none; margin: 12px 0 8px; padding: 0; overflow-x: auto; }
+.stepper li { flex: 1; min-width: 64px; text-align: center; font-size: 12px; color: var(--muted); position: relative; }
+.stepper li i { display: block; width: 12px; height: 12px; margin: 0 auto 5px; border-radius: 50%; background: #14224f; border: 2px solid #2b4ba8; }
+.stepper li.done { color: var(--text); } .stepper li.done i { background: var(--ok); border-color: var(--ok); }
+.stepper li.now { color: #fff; font-weight: 700; } .stepper li.now i { background: var(--accent); border-color: var(--accent-2); animation: pulse 1.4s infinite; }
+.stepper li.skip { opacity: .45; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(47, 123, 255, .55); } 50% { box-shadow: 0 0 0 6px rgba(47, 123, 255, 0); } }
+.model-states { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.ms { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: 13px; }
+.ms i { width: 8px; height: 8px; border-radius: 50%; background: #4a5a8a; } .ms.done i { background: var(--ok); } .ms.failed i { background: var(--bad); } .ms.running i { background: var(--warn); animation: pulse 1.2s infinite; }
+.banner { border-radius: 14px; padding: 10px 12px; margin: 8px 0; border: 1px solid var(--line); } .banner p { margin: 0 0 4px; }
+.banner.info { background: rgba(47, 123, 255, .12); border-color: var(--line-strong); } .banner.warn { background: rgba(255, 184, 77, .1); border-color: var(--warn); } .banner.bad { background: rgba(255, 93, 115, .1); border-color: var(--bad); }
+details.sec { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; }
+details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 6px 0; } details > summary::-webkit-details-marker { display: none; }
+.sec-title { font-weight: 700; flex: 1; } .chev { transition: transform .2s; color: var(--muted); } details[open] > summary .chev { transform: rotate(180deg); }
+.sec-body { padding: 4px 0 8px; }
+details.run { background: rgba(0, 8, 40, .5); border: 1px solid var(--line); border-radius: 14px; padding: 4px 12px; margin: 6px 0; } details.run.failed { border-color: rgba(255, 93, 115, .5); }
+details.run[open] { padding-bottom: 10px; }
+.round { margin: 10px 0; } .round-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sources { padding-inline-start: 1.4em; margin: 6px 0; } .sources li { margin: 4px 0; } .sources small { color: var(--muted); }
+.rev-note { margin: 8px 0; } .rev-note p { margin: 2px 0; color: #c9d6f4; } .obj { margin: 2px 0; padding-inline-start: 1.3em; color: var(--warn); }
+.calls { list-style: none; padding: 0; margin: 0; } .call { padding: 8px 0; border-bottom: 1px solid rgba(80, 130, 255, .14); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.call code { flex-basis: 100%; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; } .call .err { flex-basis: 100%; margin: 0; }
+.tc-foot { margin-top: 8px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 6px; }
+
+.author { display: inline-flex; align-items: center; gap: 8px; } details.run > summary b { margin-inline-end: 2px; } .ms .plogo { box-shadow: none; }

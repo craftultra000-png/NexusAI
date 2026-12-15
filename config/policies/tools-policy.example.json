@@ -1,0 +1,11 @@
+{
+  "allowed_executables": ["ls", "cat", "grep", "head", "tail", "wc", "sort", "python3", "python", "node", "gcc", "clang", "make", "cmake", "git", "sqlite3", "sh", "echo", "diff", "find"],
+  "named_commands": {
+    "run_test": { "make": ["make", "test"], "python": ["python3", "-m", "unittest", "discover"] },
+    "build_project": { "make": ["make"], "cmake": ["cmake", "--build", "build"] }
+  },
+  "denied_paths": ["*.key", "secrets", "*.sqlite", "*.sqlite-wal", "*.sqlite-shm", "session.token", ".env", ".git"],
+  "max_output_bytes": 20000,
+  "max_file_bytes": 2000000,
+  "max_process_seconds": 120
+}
