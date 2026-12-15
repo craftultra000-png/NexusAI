@@ -76,7 +76,8 @@ def main():
             T("sheet-done").click(); expect(T("model-sheet")).to_be_hidden(); T("btn-send").click()
             expect(T("msg-assistant").first).to_contain_text("Mock reply from alpha", timeout=10000); expect(T("msg-user").first).to_contain_text("مرحبا"); expect(T("model-sheet")).to_be_hidden(); expect(T("conversation-title")).to_be_visible(); shot("04_chat")
             expect(T("author-logos").first.locator(".plogo img")).to_be_visible()
-            expect(T("task-details").first).to_be_visible(); expect(T("sec-usage").first).to_be_visible()
+            expect(T("task-details").first).to_be_visible()
+            T("btn-actions").click(); expect(T("menu-usage")).to_be_visible(); expect(T("menu-usage-grid")).to_be_visible(); pg.keyboard.press("Escape"); expect(T("menu")).to_be_hidden()
             pg.evaluate("window.__aip.actions.newChat()"); expect(T("hero")).to_be_visible(); expect(T("conversation-title")).to_be_hidden()
             T("btn-composer-actions").click(); expect(T("composer-actions")).to_be_visible(); expect(T("quick-tools")).to_be_visible()
             expect(T("quick-tools")).to_have_attribute("aria-checked", "true")
@@ -175,7 +176,7 @@ def main():
             expect(T("toggle-preflight")).to_be_visible(); expect(T("input-hard")).to_be_visible(); expect(T("input-soft")).to_be_visible(); shot("05_sheet_multi"); T("sheet-done").click()
             T("composer-input").fill("Analyse the gold price outlook for today"); T("btn-send").click()
             expect(T("msg-assistant").last).to_contain_text("Final report", timeout=60000); expect(active_tasks).to_have_count(0, timeout=60000)
-            details = T("task-details").last; expect(details).to_be_visible(); expect(details.locator('[data-testid="sec-usage"]')).to_be_visible(); shot("06_collab_done")
+            details = T("task-details").last; expect(details).to_be_visible(); T("btn-actions").click(); expect(T("menu-usage-grid")).to_be_visible(); pg.keyboard.press("Escape"); shot("06_collab_done")
             expect(T("stepper")).to_have_count(0)
             expect(T("msg-assistant").last).to_contain_text("Final report"); expect(T("msg-assistant").last).to_contain_text("Platform ledger")
             expect(T("author-logos").last.locator(".plogo")).to_have_count(1)
@@ -200,7 +201,7 @@ def main():
             T("select-research").select_option("off"); T("sheet-done").click()
             T("composer-input").fill("debate this please"); T("btn-send").click(); expect(T("banner-limit").last).to_be_visible(timeout=40000); shot("08_soft_limit")
             T("btn-continue").last.click(); expect(T("task-details").last).to_be_visible(timeout=60000); expect(active_tasks).to_have_count(0, timeout=60000)
-            expect(T("task-details").last.locator('[data-testid="sec-usage"]')).to_be_visible()
+            T("btn-actions").click(); expect(T("menu-usage-grid")).to_be_visible(); pg.keyboard.press("Escape")
         step("soft round limit banner + continue", t_soft_limit)
 
         def t_tools_approval():
@@ -325,9 +326,10 @@ def main():
         def t_kebab():
             T("btn-actions").click(); T("menu").wait_for(); expect(T("menu-pin")).to_be_visible(); expect(T("menu-rename")).to_be_visible(); expect(T("menu-delete")).to_be_visible()
             expect(T("menu-export")).to_be_visible()
+            expect(T("menu-usage")).to_be_visible(); expect(T("menu-usage-grid")).to_be_visible()
             expect(T("menu-approvals")).to_be_visible(); expect(T("menu-rotate")).to_be_visible(); expect(T("menu-shutdown")).to_be_visible()
             expect(T("status-card")).to_have_count(0); expect(T("menu-settings")).to_have_count(0); expect(T("menu")).to_have_css("opacity", "1")
-            assert T("menu").bounding_box()["width"] <= 270, "kebab panel should stay compact on mobile"; shot("11_menu")
+            assert T("menu").bounding_box()["width"] <= 350, "kebab panel should stay compact on mobile"; shot("11_menu")
             with pg.expect_download() as download_info: T("menu-export").click()
             exported_file = download_info.value
             exported = json.load(open(exported_file.path(), encoding="utf-8"))

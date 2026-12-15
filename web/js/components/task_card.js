@@ -151,16 +151,6 @@ function activitySection(s, actions, id, rows, defaultOpen = false) {
   }));
   return section(s, actions, `${id}:activity`, 'النشاط', `${rows.length} خطوة`, body, defaultOpen, 'feed-activity');
 }
-function usageSection(s, actions, id, usage) {
-  if (!usage || !usage.runs) return null;
-  const tokens = `${fmtNum(usage.prompt_tokens)} إدخال · ${fmtNum(usage.completion_tokens)} إخراج`;
-  return section(s, actions, `${id}:usage`, 'استهلاك', tokens, h('div', { class: 'usage-detail-grid', 'data-testid': 'usage' },
-    h('span', {}, h('small', {}, 'طلبات'), h('b', {}, fmtNum(usage.runs))),
-    h('span', {}, h('small', {}, 'توكن إدخال'), h('b', {}, fmtNum(usage.prompt_tokens))),
-    h('span', {}, h('small', {}, 'توكن إخراج'), h('b', {}, fmtNum(usage.completion_tokens))),
-    usage.cost_usd > 0 || usage.unpriced_runs === 0 ? h('span', {}, h('small', {}, 'تكلفة تقديرية'), h('b', { dir: 'ltr' }, `≈ $${Number(usage.cost_usd || 0).toFixed(4)}`)) : null,
-    usage.unpriced_runs ? h('p', { class: 'detail-note' }, `${usage.unpriced_runs} طلب بلا تسعير`) : null));
-}
 function deepDetails(s, actions, id, d, sources, runs, rows) {
   const task = d.task || {}, items = [];
   const act = activitySection(s, actions, id, rows, false); if (act) items.push(act);
@@ -236,7 +226,6 @@ export function renderTaskDetails(s, taskId, actions, options = {}) {
         h('div', { class: 'sec-body task-extra-body' }, deep)));
     }
   }
-  if (!active && !options.live) { const usage = usageSection(s, actions, taskId, d.usage); if (usage) content.push(usage); }
   if (!content.length) return null;
   return h('div', { class: 'message-task-details' + (options.live ? ' live-task-details' : ''), 'data-testid': options.live ? 'live-details' : 'task-details', 'data-task': taskId }, content);
 }

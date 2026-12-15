@@ -168,3 +168,25 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   .round-btn, .icon-btn, .composer-more-btn, .attach-btn, .models-btn, .primary, .ghost, .drawer, .sheet, .dialog, .modal-full, .overlay { transition-duration: 160ms !important; }
   .selected-model-chip.active, .live-dot.on, .stepper li.now, .ms.running { animation: none !important; box-shadow: none !important; }
 }
+
+/* Consumption moved to the top kebab: compact summary first, technical values on demand. */
+.layer-menu .drawer.action-menu { width: min(88vw, 340px); max-height: min(78dvh, 620px); }
+.menu-usage { overflow: hidden; border: 1px solid var(--nx-border); border-radius: var(--nx-radius-md); background: var(--nx-surface-2); }
+.menu-usage > summary { display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; align-items: center; gap: 8px; min-height: 48px; padding: 7px 9px; list-style: none; cursor: pointer; }
+.menu-usage > summary::-webkit-details-marker { display: none; }
+.menu-usage > summary .icon { color: var(--nx-accent); }
+.menu-usage > summary .chev { color: var(--nx-muted); transition: transform var(--nx-speed-fast) var(--nx-ease-out); }
+.menu-usage[open] > summary .chev { transform: rotate(180deg); }
+.menu-usage-heading { display: grid; min-width: 0; gap: 1px; }
+.menu-usage-heading b { color: var(--nx-text); font-size: 12px; font-weight: 700; }
+.menu-usage-heading small { overflow: hidden; color: var(--nx-muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.menu-usage-body { padding: 0 9px 9px; border-top: 1px solid var(--nx-border); }
+.menu-usage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 8px; }
+.menu-usage-grid > span { display: grid; gap: 1px; min-width: 0; padding: 7px; border-radius: 9px; background: color-mix(in srgb, var(--nx-surface) 70%, transparent); }
+.menu-usage-grid small { color: var(--nx-muted); font-size: 9px; }
+.menu-usage-grid b { overflow-wrap: anywhere; color: var(--nx-text); font: 600 11px var(--mono); }
+.menu-usage-note { margin: 7px 1px 0; color: var(--nx-warn); font-size: 10px; line-height: 1.45; }
+@media (max-width: 540px) {
+  .layer-menu .drawer.action-menu { width: min(90vw, 340px); }
+  .menu-usage-grid { gap: 5px; }
+}

@@ -1,5 +1,36 @@
 import { h, icon, clear } from '../utils/dom.js';
 import { ICONS } from '../utils/icons.js';
+import { fmtNum } from '../utils/format.js';
+
+function conversationUsage(s) {
+  return (s.convTasks || []).reduce((total, summary) => {
+    const usage = s.tasks?.[summary.id]?.usage;
+    if (!usage) return total;
+    total.runs += Number(usage.runs) || 0;
+    total.prompt_tokens += Number(usage.prompt_tokens) || 0;
+    total.completion_tokens += Number(usage.completion_tokens) || 0;
+    total.cost_usd += Number(usage.cost_usd) || 0;
+    total.unpriced_runs += Number(usage.unpriced_runs) || 0;
+    return total;
+  }, { runs: 0, prompt_tokens: 0, completion_tokens: 0, cost_usd: 0, unpriced_runs: 0 });
+}
+
+function usagePanel(s) {
+  const usage = conversationUsage(s), hasUsage = usage.runs > 0 || usage.prompt_tokens > 0 || usage.completion_tokens > 0;
+  const summary = hasUsage
+    ? `${fmtNum(usage.runs)} طلب · ${fmtNum(usage.prompt_tokens + usage.completion_tokens)} توكن`
+    : 'لا يوجد استهلاك بعد';
+  const cost = usage.cost_usd > 0 || usage.unpriced_runs === 0 ? `≈ $${usage.cost_usd.toFixed(4)}` : 'غير متاح لبعض الطلبات';
+  return h('details', { class: 'menu-usage', open: hasUsage, 'data-testid': 'menu-usage' },
+    h('summary', {}, icon(ICONS.chart), h('span', { class: 'menu-usage-heading' }, h('b', {}, 'الاستهلاك'), h('small', {}, summary)), icon(ICONS.chevron, 'chev')),
+    h('div', { class: 'menu-usage-body' },
+      h('div', { class: 'menu-usage-grid', 'data-testid': 'menu-usage-grid' },
+        h('span', {}, h('small', {}, 'الطلبات'), h('b', {}, fmtNum(usage.runs))),
+        h('span', {}, h('small', {}, 'توكن الإدخال'), h('b', {}, fmtNum(usage.prompt_tokens))),
+        h('span', {}, h('small', {}, 'توكن الإخراج'), h('b', {}, fmtNum(usage.completion_tokens))),
+        h('span', {}, h('small', {}, 'التكلفة التقديرية'), h('b', { dir: 'ltr' }, cost))),
+      usage.unpriced_runs ? h('p', { class: 'menu-usage-note' }, `${fmtNum(usage.unpriced_runs)} طلب بلا تسعير`) : null));
+}
 
 export function mountMenu(root, store, actions) {
   const overlay = h('div', { class: 'overlay', 'aria-hidden': 'true', onclick: () => actions.toggle('menu', false) });
@@ -17,6 +48,7 @@ export function mountMenu(root, store, actions) {
     const n = s.approvals.length;
     const conversation = s.conversations.find((c) => c.id === s.currentId);
     const pinned = !!(conversation && (s.pinnedConversations || []).includes(conversation.id));
+    body.append(usagePanel(s), h('div', { class: 'menu-separator', role: 'separator' }));
     if (conversation) {
       body.append(section('المحادثة'),
         item(ICONS.pin, pinned ? 'إلغاء تثبيت المحادثة' : 'تثبيت المحادثة', () => { actions.toggle('menu', false); actions.togglePinConversation(conversation.id); }, 'menu-pin', null, false, pinned),

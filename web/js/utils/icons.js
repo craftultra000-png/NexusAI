@@ -28,4 +28,5 @@ export const ICONS = {
   globe: s('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>'),
   down: s('<path d="M12 4v15"/><path d="m6 13 6 6 6-6"/>'),
   clock: s('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  chart: s('<path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 3-4 3 2 5-6"/>'),
 };
