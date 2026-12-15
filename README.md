@@ -156,3 +156,4 @@ sh ./scripts/test.sh
 - [تحقق البحث والجلب](docs/research/nexusai-research-stack-verification.md)
 - [نظرة معمارية](docs/architecture/overview.md)
 - [نموذج التهديد الأمني](docs/security/threat-model.md)
+- [مبادئ تحديث UI/UX](docs/design/ui-ux-refresh.md)

@@ -1,0 +1,170 @@
+/* NexusAI UI system — 2026 refresh
+ * A final, semantic layer over the existing vanilla-CSS components.
+ * It is intentionally product-specific: calm, dense, readable, and RTL-safe.
+ */
+:root {
+  --nx-canvas: #0b0d10;
+  --nx-surface: #111419;
+  --nx-surface-2: #171b21;
+  --nx-surface-3: #1d232b;
+  --nx-text: #f2f5f8;
+  --nx-text-2: #c4cbd5;
+  --nx-muted: #8f99a8;
+  --nx-faint: #687282;
+  --nx-border: rgba(220, 232, 247, .12);
+  --nx-border-strong: rgba(220, 232, 247, .22);
+  --nx-accent: #78aef5;
+  --nx-accent-strong: #5d98eb;
+  --nx-accent-soft: rgba(120, 174, 245, .13);
+  --nx-focus: #a8ccff;
+  --nx-ok: #5dd5aa;
+  --nx-warn: #f0bd6a;
+  --nx-danger: #ef8994;
+  --nx-shadow-1: 0 8px 24px rgba(0, 0, 0, .16);
+  --nx-shadow-2: 0 18px 48px rgba(0, 0, 0, .28);
+  --nx-radius-sm: 10px;
+  --nx-radius-md: 14px;
+  --nx-radius-lg: 20px;
+  --nx-ease-out: cubic-bezier(.23, 1, .32, 1);
+  --nx-ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --nx-speed-fast: 140ms;
+  --nx-speed: 180ms;
+  --nx-speed-slow: 260ms;
+  --nx-content: 820px;
+  --nx-gutter: clamp(14px, 3vw, 28px);
+  --nx-font-size: 15px;
+  --nx-leading: 1.68;
+  --font: "Noto Sans Arabic", "Noto Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "SF Mono", "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  --nx-canvas: #f5f7fa;
+  --nx-surface: #ffffff;
+  --nx-surface-2: #f0f3f7;
+  --nx-surface-3: #e8edf3;
+  --nx-text: #1c232d;
+  --nx-text-2: #46515f;
+  --nx-muted: #697586;
+  --nx-faint: #8893a1;
+  --nx-border: rgba(30, 44, 61, .13);
+  --nx-border-strong: rgba(30, 44, 61, .23);
+  --nx-accent: #3f78c5;
+  --nx-accent-strong: #2f67b3;
+  --nx-accent-soft: rgba(63, 120, 197, .11);
+  --nx-focus: #245da8;
+  --nx-ok: #15845e;
+  --nx-warn: #9b670b;
+  --nx-danger: #b74655;
+  --nx-shadow-1: 0 8px 24px rgba(34, 49, 67, .08);
+  --nx-shadow-2: 0 18px 48px rgba(34, 49, 67, .14);
+}
+
+html, body { background: var(--nx-canvas); }
+body { color: var(--nx-text); font-size: var(--nx-font-size); line-height: var(--nx-leading); }
+
+/* Typography is a small, predictable scale. Technical values remain mono. */
+.hero-title, .settings-page-title h3, .modal-head h3, .sheet-head h3 { letter-spacing: -.02em; font-weight: 700; }
+.hero-hint, .note, .settings-section-head p, .settings-page-title p { color: var(--nx-muted); line-height: 1.6; }
+.md { font-size: 1rem; line-height: 1.78; }
+.md h2 { font-size: 1.28rem; line-height: 1.35; }
+.md h3 { font-size: 1.12rem; line-height: 1.4; }
+.md h4, .md h5 { font-size: 1rem; line-height: 1.45; }
+.md small, .md .cite { color: var(--nx-muted); }
+
+/* The reading column is intentionally narrower than the application chrome. */
+.messages, .task-inline, .composer-wrap { width: min(100%, var(--nx-content)); }
+.chat { padding-inline: var(--nx-gutter); }
+.messages { gap: 22px; padding-block: 12px 18px; }
+.msg.user { padding-inline-start: 9%; }
+.bubble { max-width: min(88%, 680px); padding: 12px 16px; border-radius: 18px 18px 6px 18px; background: var(--nx-accent-soft); color: var(--nx-text); border: 1px solid color-mix(in srgb, var(--nx-accent) 24%, transparent); box-shadow: none; }
+.msg.assistant { max-width: 100%; padding: 12px 0 16px; border: 0; border-radius: 0; background: transparent; }
+.msg.assistant + .msg.assistant { border-top: 1px solid var(--nx-border); padding-top: 20px; }
+.msg-head { margin-bottom: 8px; }
+.author { color: var(--nx-text-2); font-size: 13px; font-weight: 700; }
+.author-logos .plogo { width: 20px; height: 20px; border-radius: 7px; }
+
+/* Make structured data easier to scan without turning every row into a card. */
+.md table { display: block; overflow-x: auto; border: 1px solid var(--nx-border); border-radius: var(--nx-radius-md); background: var(--nx-surface); }
+.md th, .md td { min-width: 120px; padding: 9px 12px; border-color: var(--nx-border); }
+.md th { background: var(--nx-surface-2); color: var(--nx-text-2); font-size: .82rem; font-weight: 700; }
+.md pre.code, .tool-detail-code { border-color: var(--nx-border); border-radius: var(--nx-radius-md); background: #0a0d12; box-shadow: inset 0 1px 0 rgba(255,255,255,.03); }
+.md blockquote { border-inline-start-width: 3px; border-inline-start-color: var(--nx-accent); background: var(--nx-accent-soft); color: var(--nx-text-2); }
+
+/* Calm chrome: one clear action, quiet secondary actions, stable focus. */
+.topbar { width: min(100%, 1180px); margin-inline: auto; padding-inline: var(--nx-gutter); }
+.round-btn, .icon-btn, .composer-more-btn, .attach-btn, .models-btn { color: var(--nx-muted); transition: background-color var(--nx-speed) var(--nx-ease-out), color var(--nx-speed) var(--nx-ease-out), transform var(--nx-speed-fast) var(--nx-ease-out); }
+.primary, .send-btn { background: var(--nx-accent-strong); border: 1px solid color-mix(in srgb, var(--nx-accent) 64%, transparent); box-shadow: 0 5px 16px color-mix(in srgb, var(--nx-accent) 20%, transparent); }
+.primary:hover, .send-btn:hover { background: var(--nx-accent); }
+.ghost { background: var(--nx-surface-2); border-color: var(--nx-border); }
+.round-btn:hover, .icon-btn:hover, .composer-more-btn:hover, .attach-btn:hover, .models-btn:hover { background: var(--nx-surface-2); color: var(--nx-text); }
+button:active, .model-row:active, .menu-item:active { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover, .ghost:hover, .model-row:hover, .conv:hover, .menu-item:hover { border-color: var(--nx-border-strong); }
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--nx-focus); outline-offset: 3px; }
+
+/* Composer: readable writing surface with a stable action row. */
+.composer-wrap { padding-inline: max(var(--nx-gutter), 14px); }
+.composer { min-height: 60px; gap: 8px; padding: 8px 9px; border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-lg); background: color-mix(in srgb, var(--nx-surface) 94%, transparent); box-shadow: var(--nx-shadow-1); backdrop-filter: blur(12px); }
+.composer:focus-within { border-color: color-mix(in srgb, var(--nx-accent) 72%, var(--nx-border-strong)); box-shadow: 0 0 0 3px var(--nx-accent-soft), var(--nx-shadow-1); }
+.composer-input { min-height: 42px; padding: 10px 9px; color: var(--nx-text); font-size: 16px; line-height: 1.6; }
+.composer-input::placeholder { color: var(--nx-faint); }
+.send-btn { width: 44px; height: 44px; }
+.model-capsule { background: var(--nx-surface-2); border-color: var(--nx-border); }
+.selected-model-chip, .chip { background: var(--nx-surface-3); border-color: var(--nx-border); box-shadow: none; }
+.selected-model-chip.active { animation: none; border-color: color-mix(in srgb, var(--nx-accent) 70%, var(--nx-border)); box-shadow: 0 0 0 3px var(--nx-accent-soft); }
+.working-strip { min-height: 38px; border-color: var(--nx-border); background: var(--nx-surface-2); }
+
+/* Data surfaces: hierarchy comes from spacing and surface, not a border around everything. */
+.task-card, .status-card, .pcard, .settings-section, .group.model-group, .provider-manage-card { border-color: var(--nx-border); border-radius: var(--nx-radius-lg); background: var(--nx-surface); box-shadow: none; }
+.task-card { padding: 14px 16px; }
+.task-card.st-running, .task-card.st-queued { border-inline-start: 3px solid var(--nx-accent); box-shadow: none; }
+.task-card.st-waiting_for_user, .task-card.st-waiting_for_approval { border-inline-start: 3px solid var(--nx-warn); }
+.task-card.st-failed { border-inline-start: 3px solid var(--nx-danger); }
+.task-card.st-completed { border-inline-start: 3px solid var(--nx-ok); }
+.live-summary { border-color: var(--nx-border); background: var(--nx-surface-2); }
+.activity-item, .feed-group > summary { border-color: var(--nx-border); }
+.activity-item { background: var(--nx-surface); }
+.feed-row-status, .pill, .tag { border: 1px solid var(--nx-border); }
+.sources li { padding-block: 4px; }
+.source-mark { background: var(--nx-surface-2); border-color: var(--nx-border-strong); }
+
+/* Drawers, sheets, menus: anchored, short, and readable on RTL screens. */
+.overlay { background: rgba(5, 8, 12, .64); backdrop-filter: blur(5px); transition: opacity var(--nx-speed) var(--nx-ease-out); }
+.drawer, .sheet, .dialog, .modal-full { background: var(--nx-surface); border-color: var(--nx-border); box-shadow: var(--nx-shadow-2); }
+.drawer { width: min(90vw, 380px); transition: transform var(--nx-speed-slow) var(--nx-ease-drawer); }
+.sheet { max-width: min(760px, 100%); transition: transform var(--nx-speed-slow) var(--nx-ease-drawer); }
+.dialog { border-radius: var(--nx-radius-lg); transition: transform var(--nx-speed) var(--nx-ease-out), opacity var(--nx-speed) var(--nx-ease-out); }
+.layer-menu .drawer.action-menu { transform-origin: top left; transition: transform var(--nx-speed-fast) var(--nx-ease-out), opacity var(--nx-speed-fast) var(--nx-ease-out), visibility 0s linear var(--nx-speed-fast); }
+.settings-section { padding: 18px; margin-block: 14px; }
+.settings-section + .settings-section { margin-top: 16px; }
+.input, .select, .num { min-height: 44px; background: var(--nx-surface-2); border-color: var(--nx-border); border-radius: var(--nx-radius-sm); }
+
+/* Mobile is a different composition: less chrome, larger touch targets, full-width reading. */
+@media (max-width: 760px) {
+  .topbar { min-height: 58px; }
+  .chat { padding-inline: 12px; }
+  .messages { gap: 16px; padding-top: 6px; }
+  .msg.user { padding-inline-start: 0; }
+  .bubble { max-width: 92%; padding: 11px 14px; }
+  .msg.assistant { padding-block: 8px 14px; }
+  .composer-wrap { padding-inline: 10px; }
+  .composer { border-radius: 18px; padding: 8px; }
+  .composer-input { min-height: 38px; }
+  .composer-controls, .composer-more-btn, .attach-btn, .models-btn, .send-btn { min-height: 44px; }
+  .settings-section { padding: 15px; border-radius: var(--nx-radius-md); }
+  .sheet, .modal-full { border-radius: 22px 22px 0 0; }
+  .model-row { min-height: 60px; }
+  .md table { margin-inline: -2px; max-width: calc(100% + 4px); }
+}
+
+@media (min-width: 1100px) {
+  .chat { padding-inline: max(var(--nx-gutter), calc((100vw - 1180px) / 2)); }
+  .composer-wrap { max-width: 900px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round-btn, .icon-btn, .composer-more-btn, .attach-btn, .models-btn, .primary, .ghost, .drawer, .sheet, .dialog, .modal-full, .overlay { transition-duration: 160ms !important; }
+  .selected-model-chip.active, .live-dot.on, .stepper li.now, .ms.running { animation: none !important; box-shadow: none !important; }
+}
