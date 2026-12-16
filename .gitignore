@@ -1,6 +1,8 @@
 build/
 build-cmake/
 data/
+!src/tools/data/
+!src/tools/data/**
 logs/
 __pycache__/
 config/app.json
