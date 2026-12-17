@@ -160,7 +160,6 @@
 .message-task-details details.run[open] { padding-bottom: 0; }
 
 /* The composer remains keyboard-focusable, but its surrounding rectangle is invisible. */
-.composer { border: 0 !important; background: transparent !important; box-shadow: none !important; }
-.composer-input { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.composer-input { border: 0; background: transparent; box-shadow: none; }
 .composer-input:focus { outline: 0; }
 .composer-input:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent-2) 65%, transparent); outline-offset: 2px; border-radius: 6px; }
