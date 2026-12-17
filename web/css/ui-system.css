@@ -106,8 +106,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 /* Composer: readable writing surface with a stable action row. */
 .composer-wrap { padding-inline: max(var(--nx-gutter), 14px); }
-.composer { min-height: 60px; gap: 8px; padding: 8px 9px; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
-.composer:focus-within { border-color: transparent; box-shadow: none; }
+.composer { min-height: 60px; gap: 8px; padding: 8px 9px; border: 1px solid rgba(220, 232, 247, .30); border-radius: 20px; background: transparent; box-shadow: none; backdrop-filter: none; }
+.composer:focus-within { border-color: rgba(220, 232, 247, .30); box-shadow: none; }
 .composer-input { min-height: 42px; padding: 10px 9px; color: var(--nx-text); font-size: 16px; line-height: 1.6; }
 .composer-input::placeholder { color: var(--nx-faint); }
 .send-btn { width: 44px; height: 44px; }

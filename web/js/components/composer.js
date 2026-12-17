@@ -59,7 +59,7 @@ export function mountComposer(root, store, actions) {
   const quickBtn = h('button', { type: 'button', class: 'composer-more-btn', 'aria-label': 'خيارات المحادثة', 'data-testid': 'btn-composer-actions', 'aria-expanded': 'false', onclick: () => { quickPanel.hidden = !quickPanel.hidden; quickBtn.setAttribute('aria-expanded', String(!quickPanel.hidden)); } }, icon(ICONS.more));
   const controls = h('div', { class: 'composer-controls' }, sendBtn, quickBtn, modelCapsule);
   const form = h('form', { class: 'composer', autocomplete: 'off' }, input, controls);
-  root.append(workingBar, form, quickPanel);
+  root.append(form, quickPanel);
   document.addEventListener('click', (e) => {
     if (!quickPanel.hidden && !quickPanel.contains(e.target) && !quickBtn.contains(e.target)) { quickPanel.hidden = true; quickBtn.setAttribute('aria-expanded', 'false'); }
   });
