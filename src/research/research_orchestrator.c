@@ -39,6 +39,20 @@ int research_config_load(void) {
       add_adapter(json_str(a, "name", "x"), json_str(a, "type", ""), json_str(a, "url", ""), json_str(a, "key_env", ""), json_bool(a, "enabled", 1));
     cJSON_Delete(j);
   } else { add_adapter("brave", "brave", "", "BRAVE_API_KEY", 1); add_adapter("ddg", "ddg_html", "", "", 1); }
+  {
+    char *selected = setting_get("search.engine", "auto");
+    if (selected && strcmp(selected, "auto")) {
+      const char *wanted = !strcmp(selected, "rustxng") ? "rustxng" : !strcmp(selected, "ddg") ? "ddg_html" : "searxng";
+      int found = 0;
+      for (int i = 0; i < g_nad; i++) {
+        g_ad[i].enabled = !strcmp(g_ad[i].type, wanted);
+        if (g_ad[i].enabled) found = 1;
+      }
+      if (!found && !strcmp(wanted, "ddg_html")) add_adapter("ddg-selected", "ddg_html", "", "", 1);
+      else if (!found && !strcmp(wanted, "rustxng")) add_adapter("rustxng-selected", "rustxng", "http://127.0.0.1:29483", "", 1);
+    }
+    free(selected);
+  }
   g_nblocked = 0;
   { static const char *DEF[] = {"scribd.com", "wordwall.net", "pinterest.com", "facebook.com", "instagram.com", "tiktok.com", "slideshare.net", "coursehero.com", "studocu.com", "chegg.com", "quizlet.com"};
     cJSON *bj = NULL; char *t2 = app_config_read_file("policies/research-policy"); cJSON *pj = t2 ? cJSON_Parse(t2) : NULL; free(t2);

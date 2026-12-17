@@ -110,6 +110,15 @@ th { background: rgba(100, 145, 198, .12); }
 .settings-section-head { margin-bottom: 10px; }
 .settings-section-head h4 { margin-bottom: 3px; font-size: 16px; }
 .settings-section-head p { margin: 0; }
+.search-engine-cards { display: grid; gap: 10px; }
+.search-engine-card { display: grid; gap: 5px; width: 100%; padding: 13px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg1); color: var(--text); text-align: start; cursor: pointer; transition: border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.search-engine-card:hover, .search-engine-card:focus-visible { border-color: var(--accent-2); outline: none; }
+.search-engine-card.selected { border-color: var(--accent-2); background: linear-gradient(145deg, rgba(99,164,255,.12), var(--bg1)); box-shadow: 0 0 0 1px rgba(99,164,255,.12) inset; }
+.search-engine-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.search-engine-name { font-size: 15px; font-weight: 700; }
+.search-engine-title { font-size: 13px; line-height: 1.45; }
+.search-engine-detail { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.search-engine-selected { color: var(--accent-2); font-size: 11px; font-weight: 700; }
 .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 18px; align-items: start; }
 .settings-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px 0; color: var(--text); font-size: 14px; }
 .settings-field .num { max-width: 120px; }

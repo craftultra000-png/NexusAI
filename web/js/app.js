@@ -27,7 +27,7 @@ if (readLocal(STORAGE.accessDefaults, 0) < 2) {
 }
 document.documentElement.dataset.theme = initialPrefs.theme;
 const store = createStore({
-  session: { checked: false, ok: false }, scrollTick: 0, clockNow: Date.now(), waits: {}, conn: 'connecting', conversations: [], currentId: null, messages: [], convTasks: [], tasks: {}, providers: [], approvalPolicy: { edit: 'ask', delete: 'ask' },
+  session: { checked: false, ok: false }, scrollTick: 0, clockNow: Date.now(), waits: {}, conn: 'connecting', conversations: [], currentId: null, messages: [], convTasks: [], tasks: {}, providers: [], searchEngine: 'rustxng', approvalPolicy: { edit: 'ask', delete: 'ask' },
   selected: initialPrefs.rememberModels ? readLocal(STORAGE.selection, []) : [], pinnedConversations: readLocal(STORAGE.pinnedConversations, []), prefs: initialPrefs, opts: initialOpts, approvals: [], workspace: '', health: null,
   ui: { sidebar: false, menu: false, sheet: false, stopTaskId: null, stopDidAct: false, stopBusyTaskId: null, stopBusyRef: null, toolDetail: null, modelAdvancedProviders: [], settings: false, settingsFocus: null, approvals: false, confirm: null, open: {}, stopped: false },
 });
@@ -54,10 +54,13 @@ async function refreshApprovals() {
   if (d.approvals.length) setUi({ approvals: true });
 }
 async function refreshHealth() { try { store.set({ health: await get('/api/health') }); } catch { /* shown in settings */ } }
+let searchEngineEpoch = 0;
 async function refreshApprovalPolicy() {
+  const epoch = searchEngineEpoch;
   const d = await get('/api/settings'), saved = d.settings || {};
   const valid = (v) => ['allow', 'ask', 'deny'].includes(v) ? v : 'ask';
-  store.set({ approvalPolicy: { edit: valid(saved['approval.edit']), delete: valid(saved['approval.delete']) } });
+  const searchEngine = ['rustxng', 'ddg', 'searxng', 'auto'].includes(saved['search.engine']) ? saved['search.engine'] : 'rustxng';
+  store.set({ searchEngine: epoch === searchEngineEpoch ? searchEngine : store.get().searchEngine, approvalPolicy: { edit: valid(saved['approval.edit']), delete: valid(saved['approval.delete']) } });
 }
 async function loadTask(id) {
   try { const d = await get(`/api/tasks/${id}`); store.set((s) => ({ tasks: { ...s.tasks, [id]: d }, convTasks: s.convTasks.map((t) => (t.id === id ? { ...t, status: d.task.status, stage: d.task.stage, error: d.task.error } : t)) })); } catch { /* task may have been deleted */ }
@@ -115,6 +118,14 @@ const actions = {
     const key = kind === 'edit' ? 'approval.edit' : 'approval.delete';
     try { await put('/api/settings', { key, value }); store.set((s) => ({ approvalPolicy: { ...s.approvalPolicy, [kind]: value } })); }
     catch (e) { fail(e); }
+  },
+  async setSearchEngine(value) {
+    if (!['rustxng', 'ddg', 'searxng', 'auto'].includes(value)) return false;
+    const previous = store.get().searchEngine;
+    searchEngineEpoch += 1;
+    store.set({ searchEngine: value });
+    try { await put('/api/settings', { key: 'search.engine', value }); toast('تم حفظ محرك البحث', 'ok'); return true; }
+    catch (e) { store.set({ searchEngine: previous }); fail(e); return false; }
   },
   async exportConversation(id) {
     try {

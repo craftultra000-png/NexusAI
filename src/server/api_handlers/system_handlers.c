@@ -16,6 +16,7 @@
 #include "storage/database.h"
 #include "storage/repository.h"
 #include "tools/tool.h"
+#include "research/research.h"
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,9 +41,12 @@ H(h_settings_put) {
   for (const char *c = k; ok && *c; c++) if (!(islower((unsigned char)*c) || isdigit((unsigned char)*c) || *c == '_' || *c == '.' || *c == '-')) ok = 0;
   if (ok && (!strcmp(k, "approval.edit") || !strcmp(k, "approval.delete")))
     ok = !strcmp(v, "allow") || !strcmp(v, "ask") || !strcmp(v, "deny");
+  if (ok && !strcmp(k, "search.engine"))
+    ok = !strcmp(v, "rustxng") || !strcmp(v, "ddg") || !strcmp(v, "searxng") || !strcmp(v, "auto");
   if (!ok) { cJSON_Delete(b); resp_error(rs, 400, "invalid", "key must be [a-z0-9_.-] (<=48) and value a string (<=4000)"); return 0; }
   if (setting_set(k, v) != 0) { cJSON_Delete(b); resp_error(rs, 500, "db", "could not save setting"); return 0; }
   if (!strcmp(k, "approval.edit") || !strcmp(k, "approval.delete")) policy_set_user_approval_level(k, v);
+  if (!strcmp(k, "search.engine")) research_config_load();
   cJSON_Delete(b); resp_ok(rs); return 0;
 }
 H(h_events) {

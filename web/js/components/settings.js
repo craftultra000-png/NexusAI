@@ -5,6 +5,12 @@ import { logoBadge, tierTag, priceChip } from './provider_badge.js';
 const toggle = (label, hint, on, onPick, testid) => h('button', { type: 'button', class: 'switch-row', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'data-testid': testid, onclick: () => onPick(!on) },
   h('span', { class: 'switch-text' }, h('b', {}, label), hint ? h('small', {}, hint) : null), h('span', { class: 'switch' + (on ? ' on' : '') }, h('i')));
 
+const SEARCH_ENGINES = [
+  { id: 'rustxng', name: 'RustXNG', status: 'مضمّن', title: 'محلي — سريع — خفيف', detail: 'مناسب للبحث التقني والأخبار العالمية', language: 'اللغة الأفضل: الإنجليزية' },
+  { id: 'ddg', name: 'DuckDuckGo', status: 'متاح', title: 'لا يحتاج تثبيتًا', detail: 'يدعم العربية والإنجليزية', language: 'قد تكون النتائج محدودة أو يظهر حظر مؤقت' },
+  { id: 'searxng', name: 'SearXNG', status: 'غير مثبت', title: 'محرك متكامل — مناسب للبحث العربي ومتعدد اللغات', detail: 'يحتاج تنزيلًا وتثبيتًا', language: 'الحجم يظهر قبل التثبيت — يحتاج مساحة وذاكرة أكبر' },
+];
+
 export function mountSettings(root, store, actions) {
   const drafts = { key: {}, model: {}, display: {} };
   const local = { tests: {}, found: {}, busy: {}, expanded: {}, actionRef: null };
@@ -20,7 +26,7 @@ export function mountSettings(root, store, actions) {
   const dialog = h('section', { class: 'modal-full settings-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'settings-title', 'data-testid': 'settings' }, head, body, providerFooter);
   root.append(dialog);
 
-  let lastProv = null, lastPrefs = null, lastOpts = null, lastHealth = null, lastConn = null, lastWorkspace = null, lastApproval = null, lastView = null, lastOpen = false;
+  let lastProv = null, lastPrefs = null, lastOpts = null, lastHealth = null, lastConn = null, lastWorkspace = null, lastApproval = null, lastSearchEngine = null, lastView = null, lastOpen = false;
   const clearPress = () => { if (longPressTimer) clearTimeout(longPressTimer); longPressTimer = null; };
   const rerender = () => { if (lastState) render(lastState); };
   const rowBusy = async (key, fn) => { local.busy[key] = true; rerender(); try { await fn(); } finally { local.busy[key] = false; rerender(); } };
@@ -41,6 +47,17 @@ export function mountSettings(root, store, actions) {
       h('span', { class: 'provider-settings-link-icon' }, icon(ICONS.key)),
       h('span', { class: 'provider-settings-link-copy' }, h('b', {}, 'المزوّدون والمفاتيح والنماذج'), h('small', {}, 'إدارة مفاتيح API وتفعيل النماذج واختبارها.')),
       icon(ICONS.chevron, 'provider-settings-link-chevron'));
+    const selectedEngine = s.searchEngine || 'rustxng';
+    const searchCards = h('div', { class: 'search-engine-cards', 'data-testid': 'search-engine-cards' });
+    SEARCH_ENGINES.forEach((engine) => {
+      const selected = selectedEngine === engine.id;
+      searchCards.append(h('button', { type: 'button', class: 'search-engine-card' + (selected ? ' selected' : ''), role: 'radio', 'aria-checked': String(selected), 'data-testid': 'search-engine-option', 'data-engine': engine.id, onclick: () => { store.set({ searchEngine: engine.id }); actions.setSearchEngine(engine.id); } },
+        h('div', { class: 'search-engine-card-head' }, h('span', { class: 'search-engine-name' }, engine.name), h('span', { class: 'tag ' + (engine.id === 'searxng' ? 'warn' : 'ok') }, engine.status)),
+        h('b', { class: 'search-engine-title' }, engine.title),
+        h('span', { class: 'search-engine-detail' }, engine.detail),
+        h('span', { class: 'search-engine-detail' }, engine.language),
+        selected ? h('span', { class: 'search-engine-selected' }, 'المحدد حاليًا') : null));
+    });
 
     body.append(
       h('section', { class: 'settings-section engine-status-section', 'data-testid': 'engine-status' },
@@ -64,7 +81,11 @@ export function mountSettings(root, store, actions) {
             h('div', { class: 'settings-field' }, h('span', {}, 'نص قصير'), h('b', { 'data-testid': 'metric-page-short' }, String(metrics.page_short ?? 0))),
             h('div', { class: 'settings-field' }, h('span', {}, 'محاولات Selenium'), h('b', { 'data-testid': 'metric-page-browser-attempt' }, String(metrics.page_browser_attempt ?? 0))),
             h('div', { class: 'settings-field' }, h('span', {}, 'نجاح Selenium'), h('b', { 'data-testid': 'metric-page-browser-ok' }, String(metrics.page_browser_ok ?? 0))),
-            h('div', { class: 'settings-field' }, h('span', {}, 'فشل Selenium'), h('b', { 'data-testid': 'metric-page-browser-fail' }, String(metrics.page_browser_fail ?? 0)))))),
+            h('div', { class: 'settings-field' }, h('span', {}, 'فشل Selenium'), h('b', { 'data-testid': 'metric-page-browser-fail' }, String(metrics.page_browser_fail ?? 0)))))) ,
+      h('section', { class: 'settings-section search-engine-section', 'data-testid': 'search-engine-section' },
+        h('div', { class: 'settings-section-head' }, h('h4', {}, 'محرك البحث'), h('p', { class: 'muted small' }, 'اختر المحرك الذي يناسب لغتك واحتياجك. لا يبدّل NexusAI المحرك بصمت عند الفشل.')),
+        searchCards,
+        h('p', { class: 'note' }, 'يتولى NexusAI تشغيل المحرك المحلي المختار من جلسة Termux واحدة.')),
       h('section', { class: 'settings-section' },
         h('div', { class: 'settings-section-head' }, h('h4', {}, 'المظهر وطريقة الإرسال'), h('p', { class: 'muted small' }, 'تُحفظ هذه التفضيلات على هذا المتصفح.')),
         h('div', { class: 'settings-grid' },
@@ -185,8 +206,8 @@ export function mountSettings(root, store, actions) {
     root.classList.toggle('open', s.ui.settings);
     if (!s.ui.settings) { lastOpen = false; view = 'settings'; local.actionRef = null; clearPress(); return; }
     lastState = s;
-    if (lastOpen && lastProv === s.providers && lastPrefs === s.prefs && lastOpts === s.opts && lastHealth === s.health && lastConn === s.conn && lastWorkspace === s.workspace && lastApproval === s.approvalPolicy && lastView === view) return;
-    lastOpen = true; lastProv = s.providers; lastPrefs = s.prefs; lastOpts = s.opts; lastHealth = s.health; lastConn = s.conn; lastWorkspace = s.workspace; lastApproval = s.approvalPolicy; lastView = view;
+    if (lastOpen && lastProv === s.providers && lastPrefs === s.prefs && lastOpts === s.opts && lastHealth === s.health && lastConn === s.conn && lastWorkspace === s.workspace && lastApproval === s.approvalPolicy && lastSearchEngine === s.searchEngine && lastView === view) return;
+    lastOpen = true; lastProv = s.providers; lastPrefs = s.prefs; lastOpts = s.opts; lastHealth = s.health; lastConn = s.conn; lastWorkspace = s.workspace; lastApproval = s.approvalPolicy; lastSearchEngine = s.searchEngine; lastView = view;
     render(s);
   };
 }

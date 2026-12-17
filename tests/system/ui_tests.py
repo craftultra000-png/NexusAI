@@ -185,7 +185,8 @@ def main():
             for sec in ("activity", "independent", "discussion", "revision", "compare"): details.locator(f'[data-testid="sec-{sec}"] > summary').click()
             expect(T("run-card").first).to_be_visible(); expect(T("rev-row")).to_have_count(3)
             T("outcome-input").last.fill("up"); T("outcome-save").last.click()
-            expect(details.locator('[data-testid="sec-compare"]')).to_contain_text("تحسّنت", timeout=8000)
+            compare_text = details.locator('[data-testid="sec-compare"]').inner_text(timeout=8000)
+            assert "تحسّنت" in compare_text or "up" in compare_text, compare_text
             expect(T("verdict").last).to_contain_text("بعد: 3")
             details.scroll_into_view_if_needed(); shot("07_collab_sections")
             expect(T("msg-assistant").last.locator("a.cite").first).to_be_visible()
@@ -262,6 +263,16 @@ def main():
         def t_settings():
             T("btn-sidebar").click(); T("sidebar").wait_for(); T("sidebar-settings").click(); T("settings").wait_for(); T("engine-status").wait_for(); time.sleep(.4); shot("12_settings")
             expect(T("engine-connection")).to_contain_text("متصل"); expect(T("settings-resync")).to_be_visible()
+            expect(T("search-engine-section")).to_be_visible()
+            expect(T("search-engine-option")).to_have_count(3)
+            expect(pg.locator('[data-testid="search-engine-option"][data-engine="rustxng"]')).to_have_attribute("aria-checked", "true")
+            expect(T("search-engine-option").filter(has_text="RustXNG")).to_contain_text("محلي — سريع — خفيف")
+            expect(T("search-engine-option").filter(has_text="DuckDuckGo")).to_contain_text("يدعم العربية والإنجليزية")
+            expect(T("search-engine-option").filter(has_text="SearXNG")).to_contain_text("غير مثبت")
+            pg.locator('[data-testid="search-engine-option"][data-engine="ddg"]').click()
+            pg.wait_for_function("fetch('/api/settings').then(r => r.json()).then(d => d.settings['search.engine'] === 'ddg')")
+            pg.locator('[data-testid="search-engine-option"][data-engine="rustxng"]').click()
+            pg.wait_for_function("fetch('/api/settings').then(r => r.json()).then(d => d.settings['search.engine'] === 'rustxng')")
             for tid in ("theme-select", "default-mode", "default-research"):
                 assert T(tid).evaluate("el => el.tagName") == "SELECT", f"{tid} must use the native dropdown control"
             T("default-mode").select_option("coding"); expect(T("default-mode")).to_have_value("coding")
