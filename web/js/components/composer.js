@@ -10,7 +10,7 @@ export function mountComposer(root, store, actions) {
   const input = h('textarea', { class: 'composer-input', rows: '1', dir: 'auto', placeholder: 'اكتب رسالتك هنا ...', enterkeyhint: 'send', 'aria-label': 'رسالتك', 'data-testid': 'composer-input' });
   const badge = h('span', { class: 'badge', hidden: true, 'data-testid': 'models-badge' });
   const modelLabel = h('span', { class: 'models-label', 'aria-hidden': 'true' }, 'النماذج');
-  const modelsBtn = h('button', { type: 'button', class: 'models-btn', 'aria-label': 'اختيار النماذج', 'data-testid': 'btn-models', onclick: () => actions.toggle('sheet') }, icon(ICONS.multiple, 'multiple-icon'), modelLabel, badge);
+  const modelsBtn = h('button', { type: 'button', class: 'models-btn', 'aria-label': 'اختيار النماذج', 'data-testid': 'btn-models', onclick: () => actions.toggle('sheet') }, icon(ICONS.integration, 'multiple-icon'), modelLabel, badge);
   const modelCapsule = h('div', { class: 'model-capsule', 'data-testid': 'model-capsule' }, modelsBtn, chips);
   const workingLabel = h('span', { class: 'working-strip-title' }, 'جارٍ التنفيذ');
   const workingStatus = h('span', { class: 'working-strip-preview', 'data-testid': 'working-strip-status' });

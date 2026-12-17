@@ -6,6 +6,7 @@ export const ICONS = {
   sparkle: `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>`,
   grid: `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>`,
   multiple: s('<rect x="3" y="4" width="13" height="13" rx="2"/><path d="M8 8h12v12H8z"/>'),
+  integration: `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h2a3 3 0 0 1 3 3v1.5"/><path d="M14 17.5h-2a3 3 0 0 1-3-3V13"/><path d="M12 12h.01"/></svg>`,
   send: s('<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>'),
   close: s('<path d="M6 6l12 12M18 6L6 18"/>'),
   plus: s('<path d="M12 5v14M5 12h14"/>'),

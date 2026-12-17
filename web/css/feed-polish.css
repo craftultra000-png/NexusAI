@@ -57,7 +57,7 @@
 
 /* One model control contains both the picker and selected model chips. */
 .model-capsule { display: flex; flex: 0 1 auto; align-items: center; min-width: 44px; max-width: min(220px, 100%); margin-inline-start: auto; margin-left: auto; margin-right: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; direction: rtl; }
-.model-capsule .models-btn { flex: none; width: 44px; min-width: 44px; max-width: 44px; margin: 0; border: 0; border-radius: 13px; background: transparent; }
+.model-capsule .models-btn { flex: none; width: 44px; min-width: 44px; max-width: 44px; margin: 0; border: 1px solid var(--line-strong); border-radius: 12px; background: transparent; }
 .model-capsule .models-btn .models-label { display: none; }
 .model-capsule .models-btn .badge { position: absolute; top: 1px; inset-inline-end: 1px; min-width: 16px; height: 16px; padding: 0 3px; font-size: 9px; }
 .model-capsule .models-btn .icon:not(.multiple-icon) { display: none; }

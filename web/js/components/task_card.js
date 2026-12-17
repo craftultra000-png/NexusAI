@@ -131,29 +131,8 @@ function activityRow(actions, taskId, x) {
     : content;
   return h('li', { class: `activity-item ${x.kind} ${x.status || ''} ${x.group_key}`, 'data-testid': 'activity-item', 'data-kind': x.kind, 'data-status': x.status || '', 'data-group': x.group_key, 'data-call-id': x.id || '' }, button);
 }
-function activitySection(s, actions, id, rows, defaultOpen = false) {
-  if (!rows.length) return null;
-  const groups = [];
-  rows.forEach((row) => {
-    const previous = groups[groups.length - 1];
-    if (previous && previous.key === row.group_key) previous.rows.push(row);
-    else groups.push({ key: row.group_key, rows: [row] });
-  });
-  const body = h('ol', { class: 'feed-groups' }, groups.map((group, index) => {
-    const key = `${id}:feed:${group.key}:${index}`, open = s.ui.open[key] === undefined
-      ? group.rows.some((row) => ['running', 'waiting_for_approval', 'waiting_for_user', 'pending'].includes(row.status))
-      : !!s.ui.open[key];
-    return h('li', { class: `feed-group-wrap ${group.key}` }, h('details', { class: 'feed-group', open, 'data-testid': 'feed-group', 'data-group': group.key,
-      ontoggle: (e) => actions.setOpen(key, e.target.open) },
-    h('summary', {}, activityIcon(group.key), h('span', { class: 'feed-group-title' }, groupSummary(group.key, group.rows)),
-      h('span', { class: 'feed-group-kind' }, GROUP_LABEL[group.key] || 'النشاط'), icon(ICONS.chevron, 'chev')),
-    h('ol', { class: 'activity-list' }, group.rows.map((row) => activityRow(actions, id, row)))));
-  }));
-  return section(s, actions, `${id}:activity`, 'النشاط', `${rows.length} خطوة`, body, defaultOpen, 'feed-activity');
-}
 function deepDetails(s, actions, id, d, sources, runs, rows) {
   const task = d.task || {}, items = [];
-  const act = activitySection(s, actions, id, rows, false); if (act) items.push(act);
   const ind = runs.filter((r) => r.stage === 'independent');
   if (ind.length) items.push(section(s, actions, `${id}:independent`, 'التحليلات المستقلة', `${ind.filter((r) => r.status === 'completed').length}/${ind.length}`, h('div', {}, ind.map((r) => runCard(s, r, sources)))));
   const rounds = d.rounds || [];
@@ -211,14 +190,13 @@ export function renderTaskDetails(s, taskId, actions, options = {}) {
   const d = s.tasks && s.tasks[taskId];
   if (!d) return null;
   const task = d.task || {}, active = ACTIVE.includes(task.status), sources = d.sources || [], runs = d.runs || [], calls = d.tool_calls || [];
-  const rows = activityRows(s, runs, calls, Number(s.clockNow) || Date.now());
   const content = [];
   const research = researchSection(s, actions, taskId, task.plan && task.plan.research, sources); if (research) content.push(research);
   const tools = toolsSection(s, actions, taskId, calls); if (tools) content.push(tools);
   if (options.live) {
-    const activity = activitySection(s, actions, taskId, rows, true); if (activity) content.push(activity);
+    const tools = toolsSection(s, actions, taskId, calls); if (tools) content.push(tools);
   } else {
-    const deep = deepDetails(s, actions, taskId, d, sources, runs, rows);
+    const deep = deepDetails(s, actions, taskId, d, sources, runs, []);
     if (deep.length) content.push(...deep);
   }
   if (!content.length) return null;

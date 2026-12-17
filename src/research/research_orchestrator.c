@@ -138,8 +138,11 @@ int research_run(const char *task_id, const char *prompt, const char *qprov, con
   if (adapter_out) adapter_out[0] = 0;
   char date[32]; iso_now(date); cJSON *queries = cJSON_CreateArray(); err[0] = 0;
   if (qprov && qmodel) {
-    char *sys = str_fmt("You write web search queries. Output ONLY JSON: {\"queries\":[\"...\"]} with at most %d short, specific queries that would retrieve the "
-                        "current facts needed for the task. Use the language that will retrieve the best results.", g_max_queries);
+    char *selected_engine = setting_get("search.engine", "auto");
+    const char *language_hint = selected_engine && !strcmp(selected_engine, "rustxng")
+      ? " RustXNG works best with English: when the task is Arabic, translate the search query into concise natural English while preserving names, products, and technical terms."
+      : " Use the language that will retrieve the best results.";
+    char *sys = str_fmt("You write web search queries. Output ONLY JSON: {\"queries\":[\"...\"]} with at most %d short, specific queries that would retrieve the current facts needed for the task.%s", g_max_queries, language_hint);
     char *user = str_fmt("Today is %s.\nTask:\n%.2000s", date, prompt), *txt = NULL; char e[300];
     if (provider_simple(qprov, qmodel, sys, user, 1, cancel, &txt, e, sizeof e) == 0) {
       cJSON *j = json_extract_parse(txt), *q;
@@ -147,6 +150,7 @@ int research_run(const char *task_id, const char *prompt, const char *qprov, con
       cJSON_Delete(j);
     } else LOGW(LOG_ENGINE, "query generation failed for %s: %s", task_id, e);
     free(sys); free(user); free(txt);
+    free(selected_engine);
   }
   if (cJSON_GetArraySize(queries) == 0) { char *t = str_truncate_dup(prompt, 200); char *nl = strchr(t, '\n'); if (nl) *nl = 0; cJSON_AddItemToArray(queries, cJSON_CreateString(t)); free(t); }
   search_hit_t *all = calloc(96, sizeof *all); int nall = 0, nblocked = 0, want = g_max_results * 3; char qs[300] = ""; cJSON *q;
