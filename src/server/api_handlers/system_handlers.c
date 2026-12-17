@@ -18,8 +18,10 @@
 #include "tools/tool.h"
 #include "research/research.h"
 #include <ctype.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 
 H(h_session) { (void)rq; (void)params; cJSON *o = cJSON_CreateObject(); cJSON_AddBoolToObject(o, "authenticated", 1); cJSON_AddNumberToObject(o, "protocol", PROTO_VERSION); cJSON_AddStringToObject(o, "version", "0.1.0-beta"); resp_json(rs, 200, o); return 0; }
 H(h_session_rotate) {
@@ -46,7 +48,12 @@ H(h_settings_put) {
   if (!ok) { cJSON_Delete(b); resp_error(rs, 400, "invalid", "key must be [a-z0-9_.-] (<=48) and value a string (<=4000)"); return 0; }
   if (setting_set(k, v) != 0) { cJSON_Delete(b); resp_error(rs, 500, "db", "could not save setting"); return 0; }
   if (!strcmp(k, "approval.edit") || !strcmp(k, "approval.delete")) policy_set_user_approval_level(k, v);
-  if (!strcmp(k, "search.engine")) research_config_load();
+  if (!strcmp(k, "search.engine")) {
+    char path[PATH_MAX]; snprintf(path, sizeof path, "%s/search-engine", app_config()->data_dir);
+    FILE *f = fopen(path, "w");
+    if (f) { fputs(v, f); fputc('\n', f); fclose(f); chmod(path, 0600); }
+    research_config_load();
+  }
   cJSON_Delete(b); resp_ok(rs); return 0;
 }
 H(h_events) {

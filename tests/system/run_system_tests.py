@@ -409,6 +409,7 @@ def t_misc_api(e):
     check(e.req("PUT", "/api/settings", {"key": "ui.theme", "value": "dark"})[0] == 200 and e.get("/api/settings")[1]["settings"]["ui.theme"] == "dark")
     check(e.req("PUT", "/api/settings", {"key": "search.engine", "value": "ddg"})[0] == 200)
     check(e.get("/api/settings")[1]["settings"]["search.engine"] == "ddg", "search engine selection persists in settings")
+    check(open(os.path.join(e.data, "search-engine")).read().strip() == "ddg", "search engine selection is mirrored for run.sh")
     check(e.req("PUT", "/api/settings", {"key": "search.engine", "value": "invalid"})[0] == 400, "invalid search engine is rejected")
     check(e.req("PUT", "/api/settings", {"key": "search.engine", "value": "rustxng"})[0] == 200)
     check(e.req("PUT", "/api/settings", {"key": "Bad Key", "value": "x"})[0] == 400)

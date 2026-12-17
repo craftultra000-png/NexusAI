@@ -36,7 +36,20 @@ sh ./scripts/run.sh                  # يشغّل RustXNG المضمّن تلق�
 
 ### إعداد RustXNG / SearXNG اختياري
 
-يفضّل المحرك `AIP_RUSTXNG_URL` لعنوان RustXNG المحلي، مثل `http://127.0.0.1:29483`؛ يضيف المسار `/search?...&format=json` تلقائياً ويقرأ عقد JSON المتوافق مع SearXNG (`results[].url/title/content/engine/publishedDate`). مثال السياسة يتضمن محول RustXNG معطلاً افتراضياً حتى لا يفشل البحث عندما لا تكون الخدمة مشغلة. شغّل RustXNG أولاً ثم نفّذ `export AIP_RUSTXNG_URL="http://127.0.0.1:29483"`. يبقى `AIP_SEARXNG_URL` مدعوماً للتوافق مع التثبيتات القديمة، ويُستخدم فقط عند غياب المتغير الجديد. إذا كان URL معروفاً ولا تريد البحث، استخدم أداة `browser_open` بدلاً منه. راجع [دليل تحقق البحث والجلب](docs/research/nexusai-research-stack-verification.md) للمصادر الرسمية وحدود التوافق مع Termux.
+يفضّل المحرك `AIP_RUSTXNG_URL` لعنوان RustXNG المحلي، مثل `http://127.0.0.1:29483`؛ يضيف المسار `/search?...&format=json` تلقائياً ويقرأ عقد JSON المتوافق مع SearXNG (`results[].url/title/content/engine/publishedDate`). مثال السياسة يتضمن محول RustXNG معطلاً افتراضياً حتى لا يفشل البحث عندما لا تكون الخدمة مشغلة. شغّل RustXNG أولاً ثم نفّذ `export AIP_RUSTXNG_URL="http://127.0.0.1:29483"`. يبقى `AIP_SEARXNG_URL` مدعوماً للتوافق مع التثبيتات القديمة، ويُستخدم فقط عند غياب المتغير الجديد.
+
+SearXNG لا يُدمج داخل `aip-engine`؛ يشغّله NexusAI كبرنامج مستقل على `127.0.0.1` ويتخاطب معه عبر HTTP/JSON. بعد اختيار SearXNG من الإعدادات، يقرأ `run.sh` الاختيار المحفوظ ويستدعي `scripts/searxng-manager.sh`. لا يوجد fallback صامت: إذا لم يكن SearXNG مثبتًا أو فشل تشغيله، يبقى اختيار المستخدم محفوظًا ويظهر سبب الفشل بدل التبديل إلى محرك آخر.
+
+للتثبيت اليدوي مع عرض العملية قبل التشغيل:
+
+```sh
+sh ./scripts/searxng-manager.sh status
+sh ./scripts/searxng-manager.sh install
+sh ./scripts/searxng-manager.sh start
+curl -fsS 'http://127.0.0.1:8888/search?q=termux&format=json'
+```
+
+يمكن تغيير المسار أو المستودع أو المنفذ عبر `AIP_SEARXNG_DIR` و`AIP_SEARXNG_REPO` و`AIP_SEARXNG_PORT`. عند اختيار SearXNG من الواجهة، يتكفل `run.sh` بالتشغيل والإيقاف ضمن جلسة Termux نفسها. إذا كان URL معروفاً ولا تريد أن يدير NexusAI دورة حياة الخدمة، اضبط `AIP_SEARXNG_URL` مسبقًا. راجع [دليل تحقق البحث والجلب](docs/research/nexusai-research-stack-verification.md) للمصادر الرسمية وحدود التوافق مع Termux.
 
 **حدّ مهم:** وضع «العزل» يقيّد أدوات Nexus ضمن مساحة العمل ويوقف shell/process tools، لكنه ليس حاوية ولا عزلًا على مستوى نظام التشغيل. Bash الكامل يعمل فقط في بيئة Termux الفعلية، ويظل الوصول فيه محكوماً بصلاحيات مستخدم Termux وموافقة المستخدم على كل أمر.
 
