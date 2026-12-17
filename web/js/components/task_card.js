@@ -32,7 +32,7 @@ export function activityStatus(task, runs, calls, s) {
   if (call) return `ينفّذ الآن: ${TOOL_LABEL[call.tool] || call.tool}`;
   const run = [...runs].reverse().find((x) => x.status === 'running');
   if (run) return `${displayName(s, run.model_ref)} · ${STAGE_LABEL[run.stage] || run.stage}`;
-  if (task.stage === 'research') return 'يجري البحث وتجهيز المصادر';
+  if (task.stage === 'research') return 'جارٍ التنفيذ';
   return `${STAGE_LABEL[task.stage] || 'يجري تجهيز المهمة'} · قيد التنفيذ`;
 }
 function toolGroup(tool) {
@@ -219,12 +219,7 @@ export function renderTaskDetails(s, taskId, actions, options = {}) {
     const activity = activitySection(s, actions, taskId, rows, true); if (activity) content.push(activity);
   } else {
     const deep = deepDetails(s, actions, taskId, d, sources, runs, rows);
-    if (deep.length) {
-      const key = `${taskId}:deep`, open = s.ui.open[key] === undefined ? false : !!s.ui.open[key];
-      content.push(h('details', { class: 'sec mini-sec task-extra', open, 'data-testid': 'task-extra', ontoggle: (e) => actions.setOpen(key, e.target.open) },
-        h('summary', {}, h('span', { class: 'sec-title' }, 'سجل المهمة'), pill(`${deep.length} أقسام`, 'soft'), icon(ICONS.chevron, 'chev')),
-        h('div', { class: 'sec-body task-extra-body' }, deep)));
-    }
+    if (deep.length) content.push(...deep);
   }
   if (!content.length) return null;
   return h('div', { class: 'message-task-details' + (options.live ? ' live-task-details' : ''), 'data-testid': options.live ? 'live-details' : 'task-details', 'data-task': taskId }, content);

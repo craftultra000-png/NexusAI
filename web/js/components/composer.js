@@ -12,11 +12,18 @@ export function mountComposer(root, store, actions) {
   const modelLabel = h('span', { class: 'models-label', 'aria-hidden': 'true' }, 'النماذج');
   const modelsBtn = h('button', { type: 'button', class: 'models-btn', 'aria-label': 'اختيار النماذج', 'data-testid': 'btn-models', onclick: () => actions.toggle('sheet') }, icon(ICONS.multiple, 'multiple-icon'), modelLabel, badge);
   const modelCapsule = h('div', { class: 'model-capsule', 'data-testid': 'model-capsule' }, modelsBtn, chips);
-  const workingLabel = h('span', { class: 'working-strip-title' }, 'جارٍ العمل');
+  const workingLabel = h('span', { class: 'working-strip-title' }, 'جارٍ التنفيذ');
   const workingStatus = h('span', { class: 'working-strip-preview', 'data-testid': 'working-strip-status' });
   const workingElapsed = h('time', { class: 'working-strip-time', dir: 'ltr', 'data-testid': 'working-strip-elapsed' });
+  const workingToggle = h('button', { type: 'button', class: 'working-strip-toggle', 'aria-label': 'فتح تفاصيل التنفيذ', 'aria-expanded': 'false', 'data-testid': 'working-strip-toggle', onclick: () => {
+    const s = store.get(), summary = activeComposerTask(s);
+    if (!summary) return;
+    const key = `${summary.id}:activity`, open = !!s.ui?.open?.[key];
+    actions.setOpen(key, !open);
+    workingToggle.setAttribute('aria-expanded', String(!open));
+  } }, icon(ICONS.chevron, 'chev'));
   const workingBar = h('div', { class: 'working-strip', role: 'status', 'aria-live': 'polite', hidden: true, 'data-testid': 'working-strip' },
-    h('span', { class: 'working-strip-dot', 'aria-hidden': 'true' }), workingLabel, workingStatus, workingElapsed);
+    h('span', { class: 'working-strip-dot', 'aria-hidden': 'true' }), workingLabel, workingToggle, workingStatus, workingElapsed);
   const sendBtn = h('button', { type: 'submit', class: 'send-btn', 'aria-label': 'إرسال', 'data-testid': 'btn-send', onclick: (e) => {
     const task = activeComposerTask(store.get());
     if (task) { e.preventDefault(); if (store.get().ui.stopBusyTaskId !== task.id) actions.openStopFlow(task.id); }
@@ -74,7 +81,8 @@ export function mountComposer(root, store, actions) {
   const updateWorkingBar = (s) => {
     const summary = activeComposerTask(s), detail = summary && s.tasks?.[summary.id], task = detail?.task || summary;
     workingBar.hidden = !summary;
-    if (!summary) return;
+    if (!summary) { workingToggle.setAttribute('aria-expanded', 'false'); return; }
+    workingToggle.setAttribute('aria-expanded', String(!!s.ui?.open?.[`${summary.id}:activity`]));
     workingStatus.textContent = activityStatus(task, detail?.runs || [], detail?.tool_calls || [], s);
     const start = Number(task.started_at) || Number(task.created_at) || 0;
     workingElapsed.textContent = elapsed(start, Number(s.clockNow) || Date.now()) || '00:00';

@@ -106,15 +106,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 /* Composer: readable writing surface with a stable action row. */
 .composer-wrap { padding-inline: max(var(--nx-gutter), 14px); }
-.composer { min-height: 60px; gap: 8px; padding: 8px 9px; border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-lg); background: color-mix(in srgb, var(--nx-surface) 94%, transparent); box-shadow: var(--nx-shadow-1); backdrop-filter: blur(12px); }
-.composer:focus-within { border-color: color-mix(in srgb, var(--nx-accent) 72%, var(--nx-border-strong)); box-shadow: 0 0 0 3px var(--nx-accent-soft), var(--nx-shadow-1); }
+.composer { min-height: 60px; gap: 8px; padding: 8px 9px; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+.composer:focus-within { border-color: transparent; box-shadow: none; }
 .composer-input { min-height: 42px; padding: 10px 9px; color: var(--nx-text); font-size: 16px; line-height: 1.6; }
 .composer-input::placeholder { color: var(--nx-faint); }
 .send-btn { width: 44px; height: 44px; }
-.model-capsule { background: var(--nx-surface-2); border-color: var(--nx-border); }
-.selected-model-chip, .chip { background: var(--nx-surface-3); border-color: var(--nx-border); box-shadow: none; }
-.selected-model-chip.active { animation: none; border-color: color-mix(in srgb, var(--nx-accent) 70%, var(--nx-border)); box-shadow: 0 0 0 3px var(--nx-accent-soft); }
-.working-strip { min-height: 38px; border-color: var(--nx-border); background: var(--nx-surface-2); }
+.model-capsule { background: transparent; border: 0; }
+.selected-model-chip, .chip { background: transparent; border-color: transparent; box-shadow: none; }
+.selected-model-chip.active { animation: none; border-color: transparent; box-shadow: none; }
+.working-strip { min-height: 32px; border: 0; background: transparent; }
 
 /* Data surfaces: hierarchy comes from spacing and surface, not a border around everything. */
 .task-card, .status-card, .pcard, .settings-section, .group.model-group, .provider-manage-card { border-color: var(--nx-border); border-radius: var(--nx-radius-lg); background: var(--nx-surface); box-shadow: none; }
