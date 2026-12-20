@@ -22,6 +22,12 @@ MAX_TRANSFER = 24 * 1024 * 1024
 CONNECT_TIMEOUT = 6
 IDLE_TIMEOUT = 12
 RESULT_MARKER = "AIP_SELENIUM_RESULT:"
+X11_WAIT_SECONDS = 180
+CHALLENGE_MARKERS = (
+    "captcha", "recaptcha", "hcaptcha", "turnstile", "challenge-platform",
+    "verify you are human", "are you human", "aws-waf", "x-amzn-waf",
+    "cloudflare", "security check", "checking your browser",
+)
 
 
 class BlockedTarget(ValueError):
@@ -316,6 +322,111 @@ def _emit(ok: bool, html: str = "", detail: str = ""):
     print(RESULT_MARKER + json.dumps(result, ensure_ascii=False, separators=(",", ":")), flush=True)
 
 
+def _page_body_text(driver) -> str:
+    try:
+        return driver.find_element("tag name", "body").text or ""
+    except Exception:
+        return ""
+
+
+def _challenge_page(driver, source: str) -> bool:
+    """Return true for an empty page or a recognizable anti-bot challenge."""
+    body = _page_body_text(driver)
+    visible = body.lower()
+    markup = (source or "").lower()
+    if not body.strip():
+        return True
+    return any(marker in visible or marker in markup for marker in CHALLENGE_MARKERS)
+
+
+def _x11_enabled() -> bool:
+    """Termux:X11 supplies DISPLAY; explicit opt-out keeps headless usable."""
+    value = os.environ.get("AIP_TERMUX_X11", "auto").strip().lower()
+    if value in ("0", "false", "no", "off"):
+        return False
+    return bool(os.environ.get("DISPLAY", "").strip())
+
+
+def _x11_wait_seconds() -> int:
+    try:
+        value = int(os.environ.get("AIP_BROWSER_CHALLENGE_TIMEOUT", str(X11_WAIT_SECONDS)))
+    except ValueError:
+        value = X11_WAIT_SECONDS
+    return max(15, min(value, 600))
+
+
+def _browser_options(Options, browser: str, proxy_port: int, headless: bool):
+    options = Options()
+    options.binary_location = browser
+    options.page_load_strategy = "eager"
+    args = []
+    if headless:
+        args.extend(("--headless=new", "--disable-gpu"))
+    else:
+        args.extend(("--start-maximized", "--disable-gpu"))
+    args.extend((
+        "--disable-dev-shm-usage", "--no-first-run", "--no-default-browser-check",
+        "--disable-background-networking", "--disable-component-update", "--disable-sync",
+        "--disable-extensions", "--disable-notifications", "--disable-quic",
+        "--dns-prefetch-disable", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+        f"--proxy-server=http://127.0.0.1:{proxy_port}", "--proxy-bypass-list=<-loopback>",
+    ))
+    if os.environ.get("AIP_CHROMIUM_NO_SANDBOX") == "1":
+        args.append("--no-sandbox")
+    for arg in args:
+        options.add_argument(arg)
+    options.add_experimental_option("prefs", {
+        "profile.default_content_setting_values": {"images": 2, "notifications": 2, "popups": 2},
+        "download.prompt_for_download": True,
+        "download.directory_upgrade": False,
+    })
+    return options
+
+
+def _promote_to_x11(driver, browser: str, driver_bin: str, proxy, current_url: str, timeout_s: int):
+    """Replace headless Chromium with a visible X11 session and wait for a human challenge."""
+    if not _x11_enabled():
+        raise RuntimeError("anti-bot challenge detected; start Termux:X11 and set DISPLAY, then retry")
+    cookies = []
+    try:
+        cookies = driver.get_cookies()
+    except Exception:
+        pass
+    try:
+        driver.quit()
+    except Exception:
+        pass
+    try:
+        from selenium import webdriver
+        from selenium.webdriver.chrome.options import Options
+        from selenium.webdriver.chrome.service import Service
+        visible = webdriver.Chrome(
+            service=Service(executable_path=driver_bin, log_output=subprocess.DEVNULL),
+            options=_browser_options(Options, browser, proxy.server_address[1], headless=False),
+        )
+        visible.set_page_load_timeout(max(10, min(timeout_s, 30)))
+        visible.set_script_timeout(8)
+        visible.get(current_url)
+        for cookie in cookies:
+            try:
+                visible.add_cookie(cookie)
+            except Exception:
+                pass
+        if cookies:
+            visible.refresh()
+        deadline = time.monotonic() + _x11_wait_seconds()
+        while time.monotonic() < deadline:
+            body = _page_body_text(visible)
+            body_lower = body.lower()
+            if body.strip() and not any(marker in body_lower for marker in CHALLENGE_MARKERS):
+                return visible
+            time.sleep(1)
+        visible.quit()
+        raise RuntimeError("Termux:X11 challenge window timed out; complete verification and retry")
+    except Exception:
+        raise
+
+
 def _run(url: str, timeout_s: int, max_bytes: int):
     driver = None
     proxy = None
@@ -411,18 +522,7 @@ def _start_interactive(timeout_s: int):
         raise RuntimeError("Python Selenium is not installed") from exc
     proxy = _GuardedProxy()
     threading.Thread(target=proxy.serve_forever, name="aip-guarded-proxy", daemon=True).start()
-    options = Options()
-    options.binary_location = browser
-    options.page_load_strategy = "eager"
-    for arg in ("--headless=new", "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run",
-                "--no-default-browser-check", "--disable-background-networking", "--disable-component-update",
-                "--disable-sync", "--disable-extensions", "--disable-notifications", "--disable-quic",
-                "--dns-prefetch-disable", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
-                f"--proxy-server=http://127.0.0.1:{proxy.server_address[1]}", "--proxy-bypass-list=<-loopback>"):
-        options.add_argument(arg)
-    if os.environ.get("AIP_CHROMIUM_NO_SANDBOX") == "1":
-        options.add_argument("--no-sandbox")
-    options.add_experimental_option("prefs", {"profile.default_content_setting_values": {"images": 2, "notifications": 2, "popups": 2}, "download.prompt_for_download": True, "download.directory_upgrade": False})
+    options = _browser_options(Options, browser, proxy.server_address[1], headless=True)
     driver = webdriver.Chrome(service=Service(executable_path=driver_bin, log_output=subprocess.DEVNULL), options=options)
     driver.set_page_load_timeout(max(4, min(timeout_s - 5, 12)))
     driver.set_script_timeout(4)
@@ -430,13 +530,13 @@ def _start_interactive(timeout_s: int):
         driver.execute_cdp_cmd("Page.setDownloadBehavior", {"behavior": "deny"})
     except Exception:
         pass
-    return driver, proxy
+    return driver, proxy, browser, driver_bin
 
 
 def _interactive(timeout_s: int, max_bytes: int):
-    driver = proxy = None
+    driver = proxy = browser = driver_bin = None
     try:
-        driver, proxy = _start_interactive(timeout_s)
+        driver, proxy, browser, driver_bin = _start_interactive(timeout_s)
         for line in sys.stdin:
             try:
                 command = json.loads(line)
@@ -479,6 +579,9 @@ def _interactive(timeout_s: int, max_bytes: int):
                 else:
                     raise ValueError("unsupported browser action")
                 source = driver.page_source or ""
+                if _challenge_page(driver, source):
+                    driver = _promote_to_x11(driver, browser, driver_bin, proxy, driver.current_url, timeout_s)
+                    source = driver.page_source or ""
                 raw = source.encode("utf-8", "replace")
                 if len(raw) > max_bytes:
                     source = raw[:max_bytes].decode("utf-8", "ignore")
