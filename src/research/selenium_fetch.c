@@ -139,8 +139,11 @@ int selenium_browser_action(const char *session_id, const cJSON *args, size_t ma
   char *wire = cJSON_PrintUnformatted(args);
   if (!wire || cancel_is(cancel) || fprintf(g_browser.in, "%s\n", wire) < 0 || fflush(g_browser.in) != 0) { free(wire); browser_stop(); pthread_mutex_unlock(&g_selenium_lock); set_detail(detail, detail_size, cancel_is(cancel) ? "request cancelled" : "browser session write failed"); return -1; }
   free(wire);
-  char line[256 * 1024]; if (!fgets(line, sizeof line, g_browser.out)) { browser_stop(); pthread_mutex_unlock(&g_selenium_lock); set_detail(detail, detail_size, "browser session ended unexpectedly"); return -1; }
-  cJSON *result = parse_worker_result(line); if (!result) { pthread_mutex_unlock(&g_selenium_lock); set_detail(detail, detail_size, "browser session returned invalid output"); return -1; }
+  char *line = NULL; size_t line_cap = 0;
+  ssize_t line_len = getline(&line, &line_cap, g_browser.out);
+  if (line_len < 0) { free(line); browser_stop(); pthread_mutex_unlock(&g_selenium_lock); set_detail(detail, detail_size, "browser session ended unexpectedly"); return -1; }
+  cJSON *result = parse_worker_result(line); free(line);
+  if (!result) { pthread_mutex_unlock(&g_selenium_lock); set_detail(detail, detail_size, "browser session returned invalid output"); return -1; }
   cJSON *ok = cJSON_GetObjectItemCaseSensitive(result, "ok"), *body = cJSON_GetObjectItemCaseSensitive(result, "html"), *why = cJSON_GetObjectItemCaseSensitive(result, "detail");
   if (!cJSON_IsTrue(ok)) { set_detail(detail, detail_size, cJSON_IsString(why) ? why->valuestring : "browser action failed"); cJSON_Delete(result); pthread_mutex_unlock(&g_selenium_lock); return -1; }
   if (cJSON_IsString(body) && body->valuestring) {
